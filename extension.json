@@ -1,0 +1,20 @@
+{
+  "id": "valheim",
+  "name": "Valheim",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Everything a Valheim server needs in one place: settings and world modifiers as a form, the join code, players and the lists of the game, worlds with a way back, mods from Thunderstore with all they need, and planned restarts.",
+  "provider": "Valheim\\ValheimProvider",
+  "autoload": { "Valheim\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.3", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "valh",
+    "screens": [
+      { "id": "main", "area": "server", "path": "valheim", "permission": ["ext.valheim.view"], "nav": { "label": "Valheim", "icon": "axe", "order": 50 }, "when": { "runtime": true } }
+    ]
+  }
+}

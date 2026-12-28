@@ -1,0 +1,575 @@
+/* Your classes start with valh- so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(valh);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(valh);
+@import '@pterodactyl/sdk/theme.css';
+
+/* The panel's quiet colour is hard to read on its cards. With a part of the text colour in it, it reaches 4.5 to 1 in dark and in light. */
+.valh-page,
+.valh-ask {
+    --valh-quiet: color-mix(in oklab, var(--muted-foreground) 22%, var(--foreground));
+    --valh-bad: color-mix(in oklab, var(--destructive) 20%, var(--foreground));
+}
+/* The panel's dialog sets its text to the left, in Arabic too. */
+[role='dialog'][data-valheim] h2,
+.valh-ask {
+    text-align: start;
+}
+.light :is(.valh-page, .valh-ask) {
+    --valh-bad: color-mix(in oklab, var(--destructive) 60%, var(--foreground));
+}
+.valh-page :is(button, label, h2, h3, h4),
+[role='dialog'][data-valheim] :is(button, label, h2, h3, h4) {
+    letter-spacing: normal;
+    text-transform: none;
+}
+.valh-page [role='alert']:has(> svg, > * > svg) {
+    background: none;
+}
+.valh-page .valh-text,
+[role='dialog'][data-valheim] .valh-text {
+    border-color: var(--border);
+    background: none;
+    color: var(--foreground);
+}
+
+.valh-page,
+.valh-stack,
+.valh-ask {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+/* Cards of the panel keep their own box; what is in them gets room. */
+.valh-stack > * > * {
+    min-width: 0;
+}
+.valh-stack :is(.valh-quiet, label) + :is(div, ul, ol, form, input, button, p) {
+    margin-top: 0.5rem;
+}
+.valh-part {
+    animation: valh-in 160ms ease-out;
+}
+@keyframes valh-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+.valh-tabs {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+}
+.valh-tab {
+    position: relative;
+    flex: none;
+    min-height: 2.75rem;
+    color: var(--valh-quiet);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 140ms ease-out, transform 140ms ease-out;
+}
+.valh-tab::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+    opacity: 0;
+    transform: scaleX(0.5);
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+.valh-tab:hover,
+.valh-tab[aria-selected='true'] {
+    color: var(--foreground);
+}
+.valh-tab[aria-selected='true']::after {
+    opacity: 1;
+    transform: none;
+}
+
+.valh-quiet {
+    color: var(--valh-quiet);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.valh-wrong {
+    color: var(--valh-bad);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+.valh-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.valh-dot {
+    display: inline-block;
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline-end: 0.5rem;
+    border-radius: 50%;
+    background: var(--muted-foreground);
+}
+.valh-dot-good {
+    background: var(--success, #3fa66a);
+}
+.valh-dot-warn {
+    background: var(--warning, #c8912e);
+}
+.valh-dot-bad {
+    background: var(--destructive);
+}
+.valh-problem,
+.valh-bar,
+.valh-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+.valh-bar > :is(input, div):first-child,
+.valh-bar > input {
+    flex: 1 1 14rem;
+    width: auto;
+    min-width: 0;
+}
+.valh-grow {
+    flex: 1 1 10rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.valh-grow > .valh-tag {
+    margin-inline-start: 0.75rem;
+}
+.valh-waiting {
+    display: flex;
+    justify-content: center;
+    padding-block: 2.5rem;
+}
+.valh-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8125rem;
+    color: var(--valh-quiet);
+}
+
+/* Small quiet buttons and the ones that are only a sign */
+.valh-small,
+.valh-picks button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    max-width: 100%;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: border-color 140ms ease-out, transform 140ms ease-out, opacity 140ms ease-out;
+}
+.valh-stack > .valh-small {
+    align-self: start;
+}
+.valh-small:hover:enabled,
+.valh-picks button:hover:enabled {
+    border-color: var(--muted-foreground);
+}
+.valh-small:active:enabled,
+.valh-picks button:active:enabled {
+    transform: scale(0.97);
+}
+.valh-small:disabled,
+.valh-picks button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+.valh-picks button[aria-pressed='true'] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.valh-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* Lists */
+.valh-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-block: 0.375rem;
+    border-top: 1px solid var(--border);
+}
+.valh-list li:first-child {
+    border-top: 0;
+}
+.valh-list .valh-dot {
+    margin: 0;
+}
+.valh-list li > span:not([class]) {
+    flex: 1 1 12rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.valh-scroll {
+    max-height: 45vh;
+    overflow-y: auto;
+}
+.valh-list strong {
+    font-weight: 600;
+}
+.valh-was {
+    font-size: 0.875rem;
+    color: var(--valh-quiet);
+}
+.valh-level {
+    min-width: 9rem;
+}
+
+/* The overview: four facts in a row, two on a phone */
+.valh-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+    overflow: hidden;
+}
+.valh-facts > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    min-width: 0;
+    padding: 1rem 1.25rem;
+    /* A line between neighbours, whatever the number of columns. */
+    box-shadow: -1px 0 0 var(--border), 0 -1px 0 var(--border);
+}
+.valh-facts dt {
+    color: var(--valh-quiet);
+    font-size: 0.875rem;
+}
+.valh-facts dd {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The sandbox form */
+.valh-group {
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+}
+.valh-group h3 button {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 3.25rem;
+    padding-inline: 1.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+}
+.valh-fields {
+    padding-inline: 1.25rem;
+    animation: valh-in 160ms ease-out;
+}
+.valh-field {
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--border);
+}
+@media (min-width: 720px) {
+    .valh-field {
+        grid-template-columns: minmax(0, 1fr) 15rem;
+        align-items: start;
+    }
+}
+.valh-about {
+    min-width: 0;
+}
+.valh-about label {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+.valh-control {
+    min-width: 0;
+}
+.valh-control input {
+    width: 100%;
+}
+
+/* What is not saved yet stays in reach */
+.valh-save {
+    position: sticky;
+    bottom: 0.75rem;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--primary);
+    border-radius: 0.75rem;
+    background: var(--card);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+}
+.valh-save > span:first-child {
+    margin-inline-end: auto;
+}
+.valh-answer {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8125rem;
+}
+.valh-answer {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-block: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .valh-page *,
+    .valh-ask * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Every button can be hit with a finger */
+.valh-page button,
+.valh-ask button {
+    min-height: 2.5rem;
+}
+.valh-moving progress {
+    display: block;
+    width: 100%;
+    height: 0.5rem;
+    margin-block: 0.5rem;
+    border: 0;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    accent-color: var(--primary);
+}
+
+/* Lists of worlds, people, mods */
+.valh-rows > li {
+    border-top: 1px solid var(--border);
+    padding-block: 0.75rem;
+}
+.valh-rows > li:first-child {
+    border-top: 0;
+}
+.valh-row > .valh-dot {
+    margin: 0;
+}
+.valh-title {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+.valh-doing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.valh-line {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+.valh-line > label {
+    font-weight: 500;
+}
+.valh-line input:not([type='checkbox']) {
+    width: 100%;
+}
+.valh-facts dd {
+    flex-wrap: wrap;
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+/* On small screens a theme may keep a bar of its own at the bottom of the window, Roost does. */
+@media (max-width: 1023px) {
+    .valh-save {
+        bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    }
+}
+
+/* What follows a row, a list or a field in a card keeps its distance. A dialog and a form in columns have a gap of their own. */
+.valh-stack :is(.valh-row, .valh-rows, .valh-facts, .valh-bar, .valh-line, .valh-moving) + :not(.valh-ask > *, .valh-stack > *, .valh-rows > *, .valh-row > *, .valh-grow > *) {
+    margin-top: 0.75rem;
+}
+.valh-title > .valh-tag {
+    margin-inline-start: 0.75rem;
+}
+.valh-line > .valh-quiet {
+    margin-top: 0;
+}
+.valh-line > button {
+    align-self: flex-start;
+}
+.valh-row .valh-quiet.valh-cap::first-letter {
+    text-transform: uppercase;
+}
+.valh-quiet:empty {
+    display: none;
+}
+
+/* What is being done right now, above the tabs' content */
+.valh-now {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+}
+.valh-now > .valh-dot {
+    margin: 0;
+}
+.valh-pairs {
+    display: grid;
+    gap: 0.75rem 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    margin-block: 0.5rem;
+}
+.valh-pairs dt {
+    color: var(--valh-quiet);
+    font-size: 0.875rem;
+}
+.valh-pairs dd {
+    overflow-wrap: anywhere;
+}
+.valh-small[aria-pressed='true'] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.valh-time {
+    display: flex;
+    gap: 0.5rem;
+}
+.valh-ask > button {
+    align-self: start;
+}
+
+.valh-page button + .valh-quiet {
+    margin-block-start: 0.75rem;
+}
+.valh-small {
+    flex: none;
+    white-space: nowrap;
+}
+.valh-page p + .valh-ask {
+    margin-top: 0.75rem;
+}
+.valh-part .valh-line {
+    max-width: 32rem;
+}
+/* Two fields side by side begin at the same height. */
+.valh-page .valh-stack .valh-pairs > .valh-line,
+.valh-ask .valh-pairs > .valh-line {
+    margin-top: 0;
+}
+
+/* The code to join with, large enough to read out to somebody */
+.valh-code {
+    font: inherit;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+}
+.valh-code:hover,
+.valh-code:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+/* An ID and its name side by side where there is room, the button at the height of the fields */
+.valh-two {
+    display: grid;
+    gap: 0.75rem;
+}
+.valh-two > button {
+    justify-self: start;
+}
+@media (min-width: 720px) {
+    .valh-two {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+.valh-page a.valh-link {
+    display: inline-block;
+}
+h3.valh-title {
+    overflow-wrap: anywhere;
+}
+.valh-stack .valh-two > .valh-line {
+    margin-top: 0;
+}
+/* What can be copied stands on the line of the values beside it. */
+.valh-page dd button {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    line-height: inherit;
+}
+.valh-stack .valh-picks + .valh-quiet,
+.valh-stack .valh-after {
+    margin-top: 0.5rem;
+}
+/* The language of the page decides where a field starts. Names and numbers keep their own order inside it. */
+.valh-page[dir='rtl'] input,
+.valh-ask[dir='rtl'] input {
+    text-align: right;
+}
+.valh-stack input[hidden] + .valh-text {
+    margin-top: 0.75rem;
+}
+/* The room the panel leaves for its close button, which these boxes do not have. */
+[role='dialog'][data-valheim] h2 {
+    padding: 0;
+}
+.valh-stack .valh-two + .valh-small {
+    margin-top: 0.75rem;
+}
+/* An ID stays on one line; the buttons go below it where it is narrow. */
+.valh-row > .valh-grow {
+    flex-basis: 12.5rem;
+}
+.valh-credit {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--valh-quiet);
+}
+.valh-credit a:hover {
+    text-decoration: underline;
+}

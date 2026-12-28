@@ -1,0 +1,53 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('valheim_jobs', function (Blueprint $table): void {
+            $table->increments('id');
+            $table->unsignedInteger('server_id')->index();
+            $table->unsignedInteger('user_id')->nullable();
+            $table->string('kind', 16);
+            $table->string('status', 12)->index();
+            $table->string('step', 12);
+            $table->string('note', 32)->nullable();
+            $table->unsignedInteger('tick')->default(0);
+            $table->longText('data');
+            $table->timestamps();
+        });
+        Schema::create('valheim_plans', function (Blueprint $table): void {
+            $table->unsignedInteger('server_id')->primary();
+            $table->unsignedInteger('user_id')->nullable();
+            $table->text('restart')->nullable();
+            $table->unsignedBigInteger('next_at')->nullable()->index();
+            $table->boolean('keeps')->default(false)->index();
+            $table->unsignedInteger('keeper_id')->nullable();
+            $table->string('note', 32)->nullable();
+            $table->timestamps();
+        });
+        Schema::create('valheim_seen', function (Blueprint $table): void {
+            $table->unsignedInteger('server_id')->primary();
+            $table->longText('data');
+            $table->timestamps();
+        });
+        Schema::create('valheim_past', function (Blueprint $table): void {
+            $table->increments('id');
+            $table->unsignedInteger('server_id')->index();
+            $table->unsignedInteger('user_id')->nullable();
+            $table->text('data');
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        foreach (['valheim_past', 'valheim_seen', 'valheim_plans', 'valheim_jobs'] as $table) {
+            Schema::dropIfExists($table);
+        }
+    }
+};
