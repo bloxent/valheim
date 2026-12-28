@@ -1,5 +1,5 @@
 import { Button, cn, Dialog, Spinner } from '@pterodactyl/sdk';
-import { isValidElement, useEffect, useState, type ReactNode } from 'react';
+import { isValidElement, type ReactNode } from 'react';
 import { useWords } from './words';
 import { mark } from './mark';
 
@@ -33,21 +33,6 @@ export const Small = ({ children, className, ...rest }: { children: ReactNode } 
         {children}
     </button>
 );
-
-/** Who made this, once on a page: a look such as Roost may say it already. */
-export function Credit() {
-    const [said, setSaid] = useState(true);
-    useEffect(() => setSaid([...document.querySelectorAll<HTMLElement>('a[href="https://zrzur.com"]')].some((one) => !one.closest('.valh-credit') && one.offsetParent !== null)), []);
-    if (said) return null;
-    return (
-        <p className='valh-credit' dir='ltr'>
-            Byteprint by{' '}
-            <a href='https://zrzur.com' target='_blank' rel='noopener noreferrer'>
-                Zrzur
-            </a>
-        </p>
-    );
-}
 
 /** A question before something that changes or stops things. It shows what will happen. */
 export function Ask({ open, title, go, danger, pending, error, disabled, onClose, onGo, children }: {

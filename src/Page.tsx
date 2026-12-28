@@ -7,7 +7,6 @@ import { Overview } from './Overview';
 import { Plan } from './Plan';
 import { Players } from './Players';
 import { Settings } from './Settings';
-import { Credit } from './ui';
 import { useWords } from './words';
 import { Worlds } from './Worlds';
 
@@ -71,7 +70,6 @@ export default function Page() {
                 <div role='tabpanel' id='valh-part' aria-labelledby={`valh-tab-${part}`} key={part} className='valh-part'>
                     <Part go={go} open={open} />
                 </div>
-                <Credit />
             </div>
         </ServerContentBlock>
     );

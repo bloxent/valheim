@@ -564,12 +564,3 @@ h3.valh-title {
 .valh-row > .valh-grow {
     flex-basis: 12.5rem;
 }
-.valh-credit {
-    margin-top: 1.5rem;
-    text-align: center;
-    font-size: 0.75rem;
-    color: var(--valh-quiet);
-}
-.valh-credit a:hover {
-    text-decoration: underline;
-}

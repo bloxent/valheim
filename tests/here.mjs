@@ -67,7 +67,7 @@ is('settings by the names people know', ['World', 'Save every', 'own', 'A b'], c
 const news = [{ id: 'on/A-B', version: '1.2.0', newer: true, old: true }];
 is('a newer version is news until it is there', [true, false, true, undefined], [newsOf(news, 'on/A-B', '1.1.0').newer, newsOf(news, 'on/A-B', '1.2.0').newer, newsOf(news, 'on/A-B', '1.2.0').old, newsOf(news, 'on/X', '1.2.0')]);
 const at = (file) => fs.readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
-is('our name once on the page', [1, true, true], [at('Page.tsx').split('<Credit />').length - 1, /!one\.closest\('\.valh-credit'\) && one\.offsetParent !== null/.test(at('ui.tsx')), /className='valh-credit' dir='ltr'>\s*Byteprint by\{' '\}\s*<a href='https:\/\/zrzur\.com' target='_blank' rel='noopener noreferrer'>/.test(at('ui.tsx'))]);
+is('our name around every page, and no second line', [true, true, false], [/screens\.register\([^\n]*named\(/.test(at('index.tsx')), at('named.tsx').includes('Bloxent by'), /Credit/.test(at('Page.tsx') + at('ui.tsx'))]);
 // The line itself out of words.ts, which cannot be loaded without the panel.
 const gigabytes = new Function('megabytes', 'locale', 'return ' + at('words.ts').match(/gigabytes = \(megabytes: number, locale: string\) => (.+);/)[1]);
 is('a little memory is not nothing', ['0 GB', '7 MB', '1.5 GB'], [0, 7, 1536].map((n) => gigabytes(n, 'en')));
