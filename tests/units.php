@@ -187,5 +187,9 @@ foreach (['en', 'ar', 'de', 'fr', 'es', 'ru', 'zh-Hans', 'zh'] as $lang) {
     }
     $is("words in $lang", [], array_values(array_unique(array_filter($want, fn (string $key): bool => ! is_string(Illuminate\Support\Arr::get($words, $key))))));
 }
+// The queue of a panel may take 128 MB, and with many extensions it holds 80 before it begins.
+exec(PHP_BINARY.' -d memory_limit=128M '.__DIR__.'/memory.php '.escapeshellarg(dirname((string) (new ReflectionClass(\Valheim\Entries::class))->getFileName())).' 2>&1', $memory, $ended);
+$is('a large zip in a queue that is nearly full: '.implode(' ', $memory), 0, $ended);
+
 echo $wrong ? "$asked asked, $wrong wrong\n" : "$asked asked, 0 wrong\n";
 exit($wrong ? 1 : 0);
